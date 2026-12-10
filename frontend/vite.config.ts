@@ -20,7 +20,7 @@ export default defineConfig({
 	server: {
 		proxy: {
 			'/api': {
-				target: 'http://lZocalhost:8787',
+				target: 'http://localhost:8787',
 				changeOrigin: true
 			}
 		}
