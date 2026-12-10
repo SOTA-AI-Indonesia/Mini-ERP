@@ -1,0 +1,13 @@
+{
+  "name": "sota",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "bun run --parallel --workspaces dev",
+    "build": "bun --filter frontend build",
+    "deploy": "bun run build && bun --filter backend deploy"
+  }
+}
