@@ -1,4 +1,3 @@
-![Logo WaskitAdolan](/kit/WaskitA.png)
 **WaskitAdolan**, salah satu produk sistem terintegrasi yang dikembangkan oleh [SOTA AI Indonesia](sota.ai.id), Solusi Otomasi Teknologi Adaptif dengan AI di Indonesia.
 
 # Gambaran Singkat
