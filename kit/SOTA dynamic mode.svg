@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" style="color-scheme: light dark" fill="none" stroke-width="20" >
+   <path stroke="#122F87" d="M290 450l430 0c180 0 270 90 270 270 0 180 -90 270 -270 270l-610 0"/>
+   <circle stroke="#122F87" cx="90" cy="990" r="20"/>
+   <circle stroke="#122F87" cx="270" cy="450" r="20"/>
+   <circle stroke="light-dark(#030712, #4A5565)" cx="630" cy="900" r="20"/>
+   <circle stroke="light-dark(#030712, #4A5565)" cx="360" cy="540" r="20"/>
+   <path stroke="light-dark(#030712, #4A5565)" d="M380 540l340 0c240 3 239 363 0 360l-70 0"/>
+   <circle stroke="#D08700" cx="90" cy="810" r="20"/>
+   <circle stroke="#D08700" cx="720" cy="810" r="20"/>
+   <polyline stroke="#D08700" points="700 810 540 810 450 900 180 900 104 824"/>
+   <circle stroke="light-dark(#030712, #4A5565)" cx="90" cy="630" r="20"/>
+   <circle stroke="light-dark(#030712, #4A5565)" cx="630" cy="720" r="20"/>
+   <polyline stroke="light-dark(#030712, #4A5565)" points="104 644 270 810 360 810 450 720 610 720"/>
+   <path stroke="#D08700" d="M990 450l0 -120 -90 0 0 -40 90 0 0 -40 -90 0 0 -40 90 0 0 -40 -90 0 0 -40 90 0 0 -40 -630 0c-180 0 -270 90 -270 270 0 180 90 270 270 270l340 0"/>
+   <circle stroke="#D08700" cx="720" cy="630" r="20"/>
+   <line stroke="#D08700" x1="840" y1="100" x2="840" y2="330" />
+   <circle stroke="light-dark(#030712, #4A5565)" cx="360" cy="360" r="20"/>
+   <polyline stroke="light-dark(#030712, #4A5565)" points="374 346 430 290 455 290"/>
+   <circle stroke="#122F87" cx="180" cy="360" r="20"/>
+   <polyline stroke="#122F87" points="194 346 290 250 455 250"/>
+   <circle stroke="#122F87" cx="360" cy="180" r="20"/>
+   <polyline stroke="#122F87" points="380 180 405 180 455 210"/>
+   <rect fill="light-dark(#030712, #4A5565)" x="495" y="180" width="180" height="180" rx="10" ry="10"/>
+   <circle fill="light-dark(#4A5565, #E5E7EB)" cx="525" cy="330" r="10"/>
+   <line stroke="light-dark(#4A5565, #E5E7EB)" x1="495" y1="330" x2="455" y2="330" />
+   <line stroke="light-dark(#4A5565, #E5E7EB)" x1="715" y1="330" x2="675" y2="330" />
+   <line stroke="light-dark(#4A5565, #E5E7EB)" x1="495" y1="290" x2="455" y2="290" />
+   <line stroke="light-dark(#4A5565, #E5E7EB)" x1="715" y1="290" x2="675" y2="290" />
+   <line stroke="light-dark(#4A5565, #E5E7EB)" x1="495" y1="250" x2="455" y2="250" />
+   <line stroke="light-dark(#4A5565, #E5E7EB)" x1="715" y1="250" x2="675" y2="250" />
+   <line stroke="light-dark(#4A5565, #E5E7EB)" x1="495" y1="210" x2="455" y2="210" />
+   <line stroke="light-dark(#4A5565, #E5E7EB)" x1="715" y1="210" x2="675" y2="210" />
+</svg>
