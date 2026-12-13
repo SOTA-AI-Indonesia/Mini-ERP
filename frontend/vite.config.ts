@@ -14,15 +14,16 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter()
+			adapter: adapter({
+				fallback: 'index.html'
+			})
 		})
 	],
 	server: {
 		proxy: {
-			'/api': {
-				target: 'http://localhost:8787',
-				changeOrigin: true
-			}
+			// Pertahankan Host header asli (changeOrigin: false) agar CSRF,
+			// Google OAuth redirect_uri, dan WebAuthn expectedOrigin cocok dengan origin FE.
+			'/api': 'http://localhost:8787'
 		}
 	},
 	devtools: { apply: 'serve', clientAuth: true }
