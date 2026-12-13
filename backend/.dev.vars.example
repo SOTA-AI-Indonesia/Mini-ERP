@@ -1,0 +1,9 @@
+# Local development secrets for Cloudflare Workers (cf dev / hono CLI)
+# Copy this file to .dev.vars and fill in real values (never commit .dev.vars)
+GOOGLE_CLIENT_ID=your-google-oauth-client-id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=your-google-oauth-client-secret
+JWT_SECRET=replace-with-at-least-32-random-bytes-secret
+COOKIE_SECRET=replace-with-at-least-32-random-bytes-secret
+# Base64-encoded 32-byte key for AES-256-GCM encryption of Google Refresh Tokens
+# Generate with: node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+ENCRYPTION_KEY=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
