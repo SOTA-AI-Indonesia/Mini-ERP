@@ -1,1 +1,153 @@
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
 @import 'tailwindcss';
+
+/*
+ * SOTA AI Indonesia — Design System Tokens (OKLCH)
+ * Reference: kit/Brand Kit SOTA AI Indonesia.pdf
+ *
+ * Official Palette (70-20-10 rule):
+ * - 70% Neutral/Surface : Clean Canvas (#F9FAFB) / Silicon Black (#030712)
+ * - 20% Primary         : SOTA Cobalt (#122F87) & Silicon Black (#030712)
+ * - 10% Accent (max)    : Copper Gold (#D08700)
+ */
+@theme {
+	/* Brand Primitives (OKLCH) */
+	--color-sota-cobalt: oklch(34.9% 0.1508 265.03); /* #122F87 — Primary */
+	--color-copper-gold: oklch(68.22% 0.1465 71.47); /* #D08700 — Accent */
+	--color-silicon-black: oklch(12.96% 0.0274 261.69); /* #030712 — Dark Neutral */
+	--color-graphite-slate: oklch(44.61% 0.0298 257.68); /* #4A5565 — Mid Neutral */
+	--color-solder-silver: oklch(92.76% 0.0058 264.53); /* #E5E7EB — Light Neutral */
+	--color-clean-canvas: oklch(98.46% 0.0017 247.84); /* #F9FAFB — Surface */
+	--color-pure-white: oklch(100% 0 0); /* #FFFFFF — White */
+
+	/* Typography (Brand Kit Section 04) */
+	--font-display:
+		'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+	--font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+	--font-mono:
+		'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	/* Component Radii (Brand Kit Section 06A: 6px–8px) */
+	--radius-control: 0.375rem;
+	--radius-card: 0.5rem;
+}
+
+/* Adaptive Light & Dark Semantic Tokens */
+:root {
+	color-scheme: light dark;
+
+	--surface: var(--color-clean-canvas);
+	--surface-elevated: var(--color-pure-white);
+	--ink: var(--color-silicon-black);
+	--ink-muted: var(--color-graphite-slate);
+	--line: var(--color-solder-silver);
+
+	--primary: var(--color-sota-cobalt);
+	--primary-hover: oklch(29.5% 0.142 265.03);
+	--primary-ink: var(--color-sota-cobalt);
+	--primary-foreground: var(--color-pure-white);
+
+	--accent: var(--color-copper-gold);
+	--accent-hover: oklch(61.5% 0.138 71.47);
+	--accent-foreground: var(--color-silicon-black);
+
+	@media (prefers-color-scheme: dark) {
+		--surface: var(--color-silicon-black);
+		--surface-elevated: oklch(18.5% 0.025 262);
+		--ink: var(--color-clean-canvas);
+		--ink-muted: oklch(72.5% 0.018 258);
+		--line: oklch(28% 0.024 259);
+
+		--primary: oklch(49% 0.165 264);
+		--primary-hover: oklch(55% 0.165 264);
+		--primary-ink: oklch(72% 0.145 258);
+		--primary-foreground: var(--color-pure-white);
+
+		--accent: var(--color-copper-gold);
+		--accent-hover: oklch(74% 0.145 73);
+		--accent-foreground: var(--color-silicon-black);
+	}
+
+	@supports (color: light-dark(white, black)) {
+		--surface: light-dark(var(--color-clean-canvas), var(--color-silicon-black));
+		--surface-elevated: light-dark(var(--color-pure-white), oklch(18.5% 0.025 262));
+		--ink: light-dark(var(--color-silicon-black), var(--color-clean-canvas));
+		--ink-muted: light-dark(var(--color-graphite-slate), oklch(72.5% 0.018 258));
+		--line: light-dark(var(--color-solder-silver), oklch(28% 0.024 259));
+
+		--primary: light-dark(var(--color-sota-cobalt), oklch(49% 0.165 264));
+		--primary-hover: light-dark(oklch(29.5% 0.142 265.03), oklch(55% 0.165 264));
+		--primary-ink: light-dark(var(--color-sota-cobalt), oklch(72% 0.145 258));
+		--primary-foreground: var(--color-pure-white);
+
+		--accent: var(--color-copper-gold);
+		--accent-hover: light-dark(oklch(61.5% 0.138 71.47), oklch(74% 0.145 73));
+		--accent-foreground: var(--color-silicon-black);
+	}
+}
+
+/* Expose adaptive semantic tokens as Tailwind utilities */
+@theme inline {
+	--color-surface: var(--surface);
+	--color-surface-elevated: var(--surface-elevated);
+	--color-ink: var(--ink);
+	--color-ink-muted: var(--ink-muted);
+	--color-line: var(--line);
+
+	--color-primary: var(--primary);
+	--color-primary-hover: var(--primary-hover);
+	--color-primary-ink: var(--primary-ink);
+	--color-primary-foreground: var(--primary-foreground);
+
+	--color-accent: var(--accent);
+	--color-accent-hover: var(--accent-hover);
+	--color-accent-foreground: var(--accent-foreground);
+}
+
+/* Telemetry & technical data utility (Brand Kit Section 06A) */
+@utility font-telemetry {
+	font-family: var(--font-mono);
+	font-variant-numeric: tabular-nums;
+	font-weight: 500;
+}
+
+@layer base {
+	html {
+		font-family: var(--font-sans);
+		accent-color: var(--primary);
+	}
+
+	body {
+		background-color: var(--surface);
+		color: var(--ink);
+		line-height: 1.5;
+		text-align: start;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-family: var(--font-display);
+		font-weight: 700;
+		text-wrap: balance;
+	}
+
+	p {
+		text-wrap: pretty;
+		overflow-wrap: break-word;
+	}
+
+	code,
+	kbd,
+	samp,
+	pre {
+		font-family: var(--font-mono);
+		font-variant-numeric: tabular-nums;
+	}
+}

@@ -43,6 +43,9 @@
 		"vite": "^8.3.8"
 	},
 	"dependencies": {
+		"@fontsource-variable/inter": "^5.3.2",
+		"@fontsource-variable/jetbrains-mono": "^5.3.1",
+		"@fontsource-variable/plus-jakarta-sans": "^5.3.1",
 		"hono": "^5.0.1"
 	}
 }
