@@ -21,9 +21,12 @@ export default defineConfig({
 	],
 	server: {
 		proxy: {
-			// Pertahankan Host header asli (changeOrigin: false) agar CSRF,
-			// Google OAuth redirect_uri, dan WebAuthn expectedOrigin cocok dengan origin FE.
-			'/api': 'http://localhost:8787'
+			// Teruskan X-Forwarded-Host/Proto agar backend di port 8787 mengetahui origin FE (localhost:5173)
+			// untuk Google OAuth redirect_uri dan WebAuthn expectedOrigin.
+			'/api': {
+				target: 'http://localhost:8787',
+				xfwd: true
+			}
 		}
 	},
 	devtools: { apply: 'serve', clientAuth: true }

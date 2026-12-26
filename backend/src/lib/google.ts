@@ -108,6 +108,8 @@ export interface VerifiedGoogleIdToken {
   name?: string
 }
 
+const CLOCK_SKEW_SECONDS = 60
+
 export async function verifyGoogleIdToken(
   idToken: string,
   clientId: string
@@ -119,8 +121,14 @@ export async function verifyGoogleIdToken(
       iss: /^(https:\/\/)?accounts\.google\.com$/,
       aud: clientId,
       exp: true,
+      iat: false,
     },
   })
+
+  const nowSec = Math.floor(Date.now() / 1000)
+  if (typeof payload.iat === 'number' && payload.iat > nowSec + CLOCK_SKEW_SECONDS) {
+    throw new GoogleOAuthError('INVALID_ID_TOKEN', 'Google id_token iat is too far in the future')
+  }
 
   if (typeof payload.sub !== 'string' || typeof payload.email !== 'string') {
     throw new GoogleOAuthError('INVALID_ID_TOKEN', 'Google id_token missing sub or email claim')

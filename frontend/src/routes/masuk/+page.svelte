@@ -96,7 +96,12 @@
 		</div>
 	{/if}
 
-	<button class="btn" type="button" onclick={() => void handleLogin()} disabled={busy || !supported}>
+	<button
+		class="btn"
+		type="button"
+		onclick={() => void handleLogin()}
+		disabled={busy || !supported}
+	>
 		{#if busy}<span class="spinner" aria-hidden="true"></span>{/if}
 		{busy ? 'Menunggu autentikasi…' : 'Masuk dengan Perangkat'}
 	</button>

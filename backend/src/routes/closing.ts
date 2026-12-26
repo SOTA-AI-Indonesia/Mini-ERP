@@ -64,14 +64,16 @@ export const closingRoutes = new Hono<AppEnv>()
     const allowCredentials = creds.results.map((cred) => ({
       id: cred.credential_id,
       type: 'public-key' as const,
-      transports: cred.transports ? (JSON.parse(cred.transports) as string[]) : undefined,
+      transports: cred.transports
+        ? (JSON.parse(cred.transports) as ('ble' | 'hybrid' | 'internal' | 'nfc' | 'usb')[])
+        : undefined,
     }))
 
     return c.json({
       challenge,
       rpId,
       timeout: CLOSING_CHALLENGE_TTL_MS,
-      userVerification: 'required',
+      userVerification: 'required' as const,
       allowCredentials,
     })
   })

@@ -24,9 +24,23 @@ export function getRpConfig(c: Context<AppEnv>): {
   rpName: string
 } {
   const url = new URL(c.req.url)
+  const forwardedHost = c.req.header('x-forwarded-host')?.split(',')[0]?.trim()
+  const forwardedProto = c.req.header('x-forwarded-proto')?.split(',')[0]?.trim()
+
+  // Hanya pakai X-Forwarded-Host saat local dev (localhost/127.0.0.1) di belakang Vite proxy
+  const isLocalProxy =
+    (url.hostname === 'localhost' || url.hostname === '127.0.0.1') &&
+    Boolean(forwardedHost) &&
+    /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(forwardedHost!)
+
+  const origin = isLocalProxy
+    ? `${forwardedProto === 'https' ? 'https' : 'http'}://${forwardedHost}`
+    : url.origin
+  const hostname = isLocalProxy ? forwardedHost!.split(':')[0]! : url.hostname
+
   return {
-    origin: url.origin,
-    rpId: c.env.RP_ID?.trim() || url.hostname,
+    origin,
+    rpId: c.env.RP_ID?.trim() || hostname,
     rpName: c.env.RP_NAME?.trim() || 'WaskitAdolan Mini-ERP',
   }
 }

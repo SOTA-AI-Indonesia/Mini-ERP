@@ -144,7 +144,7 @@ export const authRoutes = new Hono<AppEnv>()
   .get('/google/callback', async (c) => {
     const oauthError = c.req.query('error')
     if (oauthError) {
-      return c.redirect(`/register?error=${encodeURIComponent(oauthError)}`, 302)
+      return c.redirect(`/daftar?error=${encodeURIComponent(oauthError)}`, 302)
     }
 
     const code = c.req.query('code')
@@ -197,11 +197,11 @@ export const authRoutes = new Hono<AppEnv>()
           error: err instanceof Error ? err.message : String(err),
         })
       )
-      return c.redirect('/register?error=google_token_exchange_failed', 302)
+      return c.redirect('/daftar?error=google_token_exchange_failed', 302)
     }
 
     if (!tokenResponse.id_token) {
-      return c.redirect('/register?error=missing_id_token', 302)
+      return c.redirect('/daftar?error=missing_id_token', 302)
     }
 
     let googleUser
@@ -214,11 +214,11 @@ export const authRoutes = new Hono<AppEnv>()
           error: err instanceof GoogleOAuthError ? err.code : String(err),
         })
       )
-      return c.redirect('/register?error=invalid_id_token', 302)
+      return c.redirect('/daftar?error=invalid_id_token', 302)
     }
 
     if (!googleUser.email_verified || googleUser.email !== regData.gmail) {
-      return c.redirect('/register?error=email_mismatch', 302)
+      return c.redirect('/daftar?error=email_mismatch', 302)
     }
 
     let encGoogleRefreshToken: string | null = null
@@ -245,10 +245,10 @@ export const authRoutes = new Hono<AppEnv>()
 
     if (existing) {
       if (existing.status === 'active') {
-        return c.redirect('/login?info=already_registered', 302)
+        return c.redirect('/masuk?info=already_registered', 302)
       }
       if (existing.status === 'suspended') {
-        return c.redirect('/register?error=account_suspended', 302)
+        return c.redirect('/daftar?error=account_suspended', 302)
       }
       userId = existing.id
       await c.env.DB.prepare(
@@ -291,7 +291,7 @@ export const authRoutes = new Hono<AppEnv>()
     }
 
     await issueOnboardingCookie(c, userId)
-    return c.redirect('/register/passkey', 302)
+    return c.redirect('/daftar-perangkat', 302)
   })
 
   /**
@@ -326,7 +326,9 @@ export const authRoutes = new Hono<AppEnv>()
     const excludeCredentials = existingCreds.results.map((cred) => ({
       id: cred.credential_id,
       type: 'public-key' as const,
-      transports: cred.transports ? (JSON.parse(cred.transports) as string[]) : undefined,
+      transports: cred.transports
+        ? (JSON.parse(cred.transports) as ('ble' | 'hybrid' | 'internal' | 'nfc' | 'usb')[])
+        : undefined,
     }))
 
     return c.json({
@@ -341,16 +343,16 @@ export const authRoutes = new Hono<AppEnv>()
         displayName: user.name,
       },
       pubKeyCredParams: [
-        { type: 'public-key', alg: COSE_ALG_ES256 },
-        { type: 'public-key', alg: COSE_ALG_RS256 },
+        { type: 'public-key' as const, alg: COSE_ALG_ES256 },
+        { type: 'public-key' as const, alg: COSE_ALG_RS256 },
       ],
       timeout: CHALLENGE_TTL_MS,
-      attestation: 'none',
+      attestation: 'none' as const,
       excludeCredentials,
       authenticatorSelection: {
-        residentKey: 'required',
+        residentKey: 'required' as const,
         requireResidentKey: true,
-        userVerification: 'required',
+        userVerification: 'required' as const,
       },
     })
   })
@@ -460,7 +462,7 @@ export const authRoutes = new Hono<AppEnv>()
       challenge,
       rpId,
       timeout: CHALLENGE_TTL_MS,
-      userVerification: 'required',
+      userVerification: 'required' as const,
     })
   })
 

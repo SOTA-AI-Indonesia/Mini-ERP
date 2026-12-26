@@ -2,13 +2,16 @@
   "name": "backend",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./src/index.ts"
+    }
   },
   "scripts": {
     "dev": "cf dev",
     "build": "cf build",
     "deploy": "cf deploy",
-    "typecheck": "cf workers types && tsc"
+    "typecheck": "cf workers types && tsc && tsc -p tsconfig.rpc.json"
   },
   "dependencies": {
     "hono": "^5.0.0"
